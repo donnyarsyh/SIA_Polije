@@ -30,10 +30,10 @@
 
                 @if(in_array(Auth::user()->role, ['admin', 'dosen']))
                     <a href="{{ route('jadwal.index') }}" class="nav-item {{ request()->is('jadwal*') ? 'active' : '' }}">
-                        <span class="nav-icon">📅</span> Jadwal Kuliah
+                        <span class="nav-icon">📅</span> Jadwal Akademik
                     </a>
                     <a href="{{ route('presensi.index') }}" class="nav-item {{ request()->is('presensi*') ? 'active' : '' }}">
-                        <span class="nav-icon">📝</span> Presensi Kuliah
+                        <span class="nav-icon">📝</span> Presensi Akademik
                     </a>
                 @endif
 

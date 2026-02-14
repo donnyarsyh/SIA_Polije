@@ -40,7 +40,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/krs', [KrsController::class, 'index'])->name('krs.index');
         Route::get('/my-jadwal', [JadwalController::class, 'myJadwal'])->name('jadwal.milikku');
         Route::get('/my-presensi', [PresensiController::class, 'myPresensi'])->name('presensi.milikku');
+        Route::put('/submit-presensi/{id}', [PresensiController::class, 'submitPresensi'])->name('presensi.submit');
         Route::get('/my-profile', [MahasiswaController::class, 'showProfile'])->name('mahasiswa.profile');
+    
+        // UBAH NAMA RUTE INI (tambahkan kata 'self' atau 'personal')
+        Route::get('/my-profile/edit', [MahasiswaController::class, 'editProfile'])->name('mahasiswa.edit_self');
+        Route::put('/my-profile/update', [MahasiswaController::class, 'updateProfile'])->name('mahasiswa.update_self');
     });
 
     // 4. AKSES KHUSUS DOSEN: Profil & Pengampu

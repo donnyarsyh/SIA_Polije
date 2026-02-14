@@ -8,6 +8,7 @@ use App\Models\Golongan;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 class MahasiswaController extends Controller
 {
@@ -108,10 +109,46 @@ class MahasiswaController extends Controller
 
         return redirect()->route('mahasiswa.index')->with('success', 'Data Mahasiswa dan Akun berhasil dihapus!');
     }
+
+    // =========PROFILE=========
+    public function editProfile()
+    {
+        $nim = Auth::user()->nim;
+        $mhs = Mahasiswa::where('nim', $nim)->firstOrFail();
+        return view('mahasiswa.edit', compact('mhs'));
+    }
+
+    // TAMBAHKAN INI: Fungsi untuk memproses update data
+    public function updateProfile(Request $request)
+    {
+        $nim = Auth::user()->nim;
+        $mhs = Mahasiswa::where('nim', $nim)->firstOrFail();
+
+        // Validasi input sesuai kebutuhan audit data
+        $request->validate([
+            'alamat' => 'required|string|max:255',
+            'nohp'   => 'required|string|max:15',
+        ]);
+
+        // Update data ke database
+        $mhs->update([
+            'alamat' => $request->alamat,
+            'nohp'   => $request->nohp,
+        ]);
+
+        return redirect()->route('mahasiswa.profile')->with('success', 'Profil berhasil diperbarui!');
+    }
     public function myKrs() {
         $user = Auth::user();
         $data_krs = \App\Models\Krs::where('NIM', $user->nim)->with('matakuliah')->get();
         
         return view('mahasiswa.krs', compact('data_krs'));
     }
+    public function showProfile()
+    {
+        $nim = Auth::user()->nim; 
+        $mhs = Mahasiswa::with('golongan')->where('nim', $nim)->firstOrFail();
+
+        return view('mahasiswa.profile', compact('mhs'));
     }
+}

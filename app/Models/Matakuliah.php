@@ -8,10 +8,8 @@ class Matakuliah extends Model
 {
     protected $table = 'matakuliah';
     
-    // Beritahu Laravel bahwa primary key-nya adalah kode_mk
+    // Sesuaikan dengan Kapital di ERD
     protected $primaryKey = 'kode_mk'; 
-
-    // Beritahu Laravel bahwa primary key-nya bukan angka (integer) otomatis
     public $incrementing = false; 
     protected $keyType = 'string';
 
@@ -19,11 +17,13 @@ class Matakuliah extends Model
         'kode_mk', 
         'nama_mk',
         'sks',
+        // 'semester',
         'nip_dosen'
     ];
 
-    public function dosen()
+    // Berdasarkan ERD, Matakuliah terhubung ke Dosen melalui tabel Pengampu
+    public function pengampu()
     {
-        return $this->belongsTo(Dosen::class, 'nip_dosen', 'nip');
+        return $this->hasMany(Pengampu::class, 'Kode_mk', 'Kode_mk');
     }
 }
