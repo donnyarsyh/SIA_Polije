@@ -9,6 +9,10 @@
             <input type="text" name="nama_mk" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
         </div>
         <div style="margin-bottom: 15px;">
+            <label>Kode Mata Kuliah</label>
+            <input type="text" name="kode_mk" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+        </div>
+        <div style="margin-bottom: 15px;">
             <label>Jumlah SKS</label>
             <input type="number" name="sks" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
         </div>

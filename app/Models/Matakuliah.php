@@ -6,17 +6,22 @@ use Illuminate\Database\Eloquent\Model;
 
 class Matakuliah extends Model
 {
-    // Nama tabel jika berbeda dengan jamak (plural)
     protected $table = 'matakuliah';
+    
+    // Beritahu Laravel bahwa primary key-nya adalah kode_mk
+    protected $primaryKey = 'kode_mk'; 
 
-    // Kolom yang boleh diisi massal
+    // Beritahu Laravel bahwa primary key-nya bukan angka (integer) otomatis
+    public $incrementing = false; 
+    protected $keyType = 'string';
+
     protected $fillable = [
+        'kode_mk', 
         'nama_mk',
         'sks',
         'nip_dosen'
     ];
 
-    // Definisi Relasi ke Dosen
     public function dosen()
     {
         return $this->belongsTo(Dosen::class, 'nip_dosen', 'nip');

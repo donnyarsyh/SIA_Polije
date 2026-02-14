@@ -24,25 +24,25 @@ class MatakuliahController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'kode_mk' => 'required|unique:matakuliah,kode_mk',
             'nama_mk' => 'required',
             'sks' => 'required|numeric',
             'nip_dosen' => 'required',
         ]);
 
-        // Mengambil hanya data yang dibutuhkan, membuang _token otomatis
-        Matakuliah::create($request->only(['nama_mk', 'sks', 'nip_dosen']));
+        // Pastikan kode_mk masuk ke dalam array yang disimpan
+        Matakuliah::create($request->only(['kode_mk', 'nama_mk', 'sks', 'nip_dosen']));
 
         return redirect()->route('matakuliah.index')->with('success', 'Mata Kuliah berhasil ditambah!');
     }
-
-    public function edit($id)
+    public function edit($kode_mk)
     {
-        $mk = Matakuliah::findOrFail($id);
+        $mk = Matakuliah::where('kode_mk', $kode_mk)->firstOrFail();
         $data_dosen = Dosen::all();
         return view('matakuliah.edit', compact('mk', 'data_dosen'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, $kode_mk)
     {
         $request->validate([
             'nama_mk' => 'required',
@@ -50,13 +50,13 @@ class MatakuliahController extends Controller
             'nip_dosen' => 'required',
         ]);
 
-        Matakuliah::findOrFail($id)->update($request->all());
-        return redirect()->route('matakuliah.index')->with('success', 'Mata Kuliah berhasil diupdate!');
+        Matakuliah::where('kode_mk', $kode_mk)->update($request->only(['nama_mk', 'sks', 'nip_dosen']));
+        return redirect()->route('matakuliah.index')->with('success', 'Mata Kuliah diperbarui!');
     }
 
-    public function destroy($id)
+    public function destroy($kode_mk)
     {
-        Matakuliah::findOrFail($id)->delete();
+        Matakuliah::where('kode_mk', $kode_mk)->delete();
         return redirect()->route('matakuliah.index')->with('success', 'Mata Kuliah dihapus!');
     }
 }

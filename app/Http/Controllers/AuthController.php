@@ -6,12 +6,22 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Mahasiswa;
 use App\Models\Dosen;
+use App\Models\Matakuliah;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
+    public function dashboard()
+    {
+        $total_mahasiswa = Mahasiswa::count();
+        $total_dosen = Dosen::count();
+        $total_matakuliah = Matakuliah::count();
+
+        return view('dashboard', compact('total_mahasiswa', 'total_dosen', 'total_matakuliah'));
+    }
+
     // Proses Registrasi 2 User (Mahasiswa & Dosen)
     public function registerPost(Request $request)
     {
@@ -91,4 +101,5 @@ class AuthController extends Controller
 
         return redirect('/login')->with('success', 'Anda telah logout.');
     }
+    
 }

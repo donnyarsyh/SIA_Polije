@@ -22,8 +22,9 @@
                 <td style="padding: 12px;">{{ $mk->sks }}</td>
                 <td style="padding: 12px;">{{ $mk->dosen->nama ?? 'Dosen Tidak Ditemukan' }}</td>
                 <td style="padding: 12px; text-align: center; display: flex; gap: 10px; justify-content: center;">
-                    <a href="{{ route('matakuliah.edit', $mk->id) }}" style="color: #4e73df; text-decoration: none; font-weight: bold;">Edit</a>
-                    <form action="{{ route('matakuliah.destroy', $mk->id) }}" method="POST" onsubmit="return confirm('Hapus Mata Kuliah?')">
+                    <a href="{{ route('matakuliah.edit', $mk->kode_mk) }}" style="color: #4e73df; text-decoration: none; font-weight: bold;">Edit</a>
+                    
+                    <form action="{{ route('matakuliah.destroy', $mk->kode_mk) }}" method="POST" onsubmit="return confirm('Hapus Mata Kuliah?')">
                         @csrf @method('DELETE')
                         <button type="submit" style="background: none; border: none; color: #e74a3b; cursor: pointer; font-weight: bold;">Hapus</button>
                     </form>

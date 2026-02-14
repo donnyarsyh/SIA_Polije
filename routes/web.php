@@ -21,9 +21,7 @@ Route::middleware('auth')->group(function () {
     // Taruh Logout di sini
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/dashboard', function () { 
-        return view('dashboard'); 
-    })->name('dashboard');
+    Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
 
     // ============ MAHASISWA ============
     Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
@@ -52,7 +50,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah.index');
     Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])->name('matakuliah.create');
     Route::post('/matakuliah/store', [MatakuliahController::class, 'store'])->name('matakuliah.store');
-    Route::get('/matakuliah/{id}/edit', [MatakuliahController::class, 'edit'])->name('matakuliah.edit');
-    Route::put('/matakuliah/{id}', [MatakuliahController::class, 'update'])->name('matakuliah.update');
-    Route::delete('/matakuliah/{id}', [MatakuliahController::class, 'destroy'])->name('matakuliah.destroy');
+    Route::get('/matakuliah/{kode_mk}/edit', [MatakuliahController::class, 'edit'])->name('matakuliah.edit');
+    Route::put('/matakuliah/{kode_mk}', [MatakuliahController::class, 'update'])->name('matakuliah.update');
+    Route::delete('/matakuliah/{kode_mk}', [MatakuliahController::class, 'destroy'])->name('matakuliah.destroy');
 });
