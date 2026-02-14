@@ -12,13 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('dosen', function (Blueprint $table) {
-            $table->string('nip')->primary();
+            $table->string('nip')->primary(); // NIP sebagai Primary Key
             $table->string('nama');
             $table->text('alamat');
             $table->string('nohp');
             $table->timestamps();
 
-            // Relasi ke tabel Users agar Dosen bisa Login menggunakan NIP
+            // Relasi ke tabel users melalui kolom nim
             $table->foreign('nip')->references('nim')->on('users')->onDelete('cascade');
         });
     }

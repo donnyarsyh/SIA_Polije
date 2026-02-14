@@ -85,4 +85,10 @@ class DosenController extends Controller
         User::where('nim', $nip)->delete();
         return redirect()->route('dosen.index')->with('success', 'Dosen berhasil dihapus!');
     }
+    public function myCourses() {
+        $user = Auth::user();
+        $matakuliah_diampu = \App\Models\Pengampu::where('NIP', $user->nim)->with('matakuliah')->get();
+        
+        return view('dosen.courses', compact('matakuliah_diampu'));
+    }
 }

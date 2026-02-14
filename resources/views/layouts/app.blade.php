@@ -15,15 +15,45 @@
                 <a href="{{ route('dashboard') }}" class="nav-item {{ request()->is('dashboard') ? 'active' : '' }}">
                     <span class="nav-icon">📊</span> Dashboard
                 </a>
-                <a href="{{ route('mahasiswa.index') }}" class="nav-item {{ request()->is('mahasiswa*') ? 'active' : '' }}">
-                    <span class="nav-icon">🎓</span> Mahasiswa
-                </a>
-                <a href="{{ route('dosen.index') }}" class="nav-item {{ request()->is('dosen*') ? 'active' : '' }}">
-                    <span class="nav-icon">👨‍🏫</span> Dosen
-                </a>
-                <a href="{{ route('matakuliah.index') }}" class="nav-item {{ request()->is('matakuliah*') ? 'active' : '' }}">
-                    <span class="nav-icon">📚</span> Mata Kuliah
-                </a>
+
+                @if(Auth::user()->role === 'admin')
+                    <a href="{{ route('mahasiswa.index') }}" class="nav-item {{ request()->is('mahasiswa*') ? 'active' : '' }}">
+                        <span class="nav-icon">🎓</span> Mahasiswa
+                    </a>
+                    <a href="{{ route('dosen.index') }}" class="nav-item {{ request()->is('dosen*') ? 'active' : '' }}">
+                        <span class="nav-icon">👨‍🏫</span> Dosen
+                    </a>
+                    <a href="{{ route('matakuliah.index') }}" class="nav-item {{ request()->is('matakuliah*') ? 'active' : '' }}">
+                        <span class="nav-icon">📚</span> Mata Kuliah
+                    </a>
+                @endif
+
+                @if(in_array(Auth::user()->role, ['admin', 'dosen']))
+                    <a href="{{ route('jadwal.index') }}" class="nav-item {{ request()->is('jadwal*') ? 'active' : '' }}">
+                        <span class="nav-icon">📅</span> Jadwal Kuliah
+                    </a>
+                    <a href="{{ route('presensi.index') }}" class="nav-item {{ request()->is('presensi*') ? 'active' : '' }}">
+                        <span class="nav-icon">📝</span> Presensi Kuliah
+                    </a>
+                @endif
+
+                @if(Auth::user()->role === 'dosen')
+                    <a href="{{ route('dosen.profile') }}" class="nav-item {{ request()->is('dosen-profile*') ? 'active' : '' }}">
+                        <span class="nav-icon">👤</span> Profil Dosen
+                    </a>
+                @endif
+
+                @if(Auth::user()->role === 'mahasiswa')
+                    <a href="{{ route('mahasiswa.profile') }}" class="nav-item {{ request()->is('my-profile*') ? 'active' : '' }}">
+                        <span class="nav-icon">👤</span> Profil Saya
+                    </a>
+                    <a href="{{ route('krs.index') }}" class="nav-item {{ request()->is('krs*') ? 'active' : '' }}">
+                        <span class="nav-icon">📄</span> Nilai KRS
+                    </a>
+                    <a href="{{ route('presensi.milikku') }}" class="nav-item {{ request()->is('my-presensi*') ? 'active' : '' }}">
+                        <span class="nav-icon">✅</span> Presensi Saya
+                    </a>
+                @endif
             </nav>
         </aside>
 
@@ -34,19 +64,28 @@
                 <div class="user-area" style="display: flex; align-items: center; gap: 20px;">
                     <div class="user-info" style="text-align: right;">
                         <p style="margin: 0; font-weight: bold; color: #4e73df;">{{ Auth::user()->name }}</p>
-                        <span style="font-size: 12px; color: #888;">{{ Auth::user()->nim }} ({{ ucfirst(Auth::user()->role) }})</span>
+                        <span style="font-size: 11px; color: #888; background: #f8f9fc; padding: 2px 8px; border-radius: 10px; border: 1px solid #e3e6f0;">
+                            {{ Auth::user()->nim }} | {{ strtoupper(Auth::user()->role) }}
+                        </span>
                     </div>
 
                     <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
                         @csrf
-                        <button type="submit" style="padding: 5px 12px; background: #e74a3b; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600;">
+                        <button type="submit" style="padding: 7px 15px; background: #e74a3b; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.3s;">
                             Logout
                         </button>
                     </form>
                 </div>
             </header>
 
-            @yield('content')
+            <div class="p-8">
+                @if(session('error'))
+                    <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6" role="alert">
+                        {{ session('error') }}
+                    </div>
+                @endif
+                @yield('content')
+            </div>
         </main>
     </div>
 </body>

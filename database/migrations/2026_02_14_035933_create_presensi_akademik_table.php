@@ -9,23 +9,21 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void {
+    public function up()
+    {
         Schema::create('presensi_akademik', function (Blueprint $table) {
             $table->id();
             $table->string('hari');
             $table->date('tanggal');
-            $table->enum('status_kehadiran', ['Hadir', 'Ijin', 'Alpa']);
-            $table->string('nim'); 
-            $table->string('kode_mk');
-
-            // Relasi ke Mahasiswa
-            $table->foreign('nim')->references('nim')->on('mahasiswa')->onDelete('cascade');
-            // Relasi ke Matakuliah
-            $table->foreign('kode_mk')->references('kode_mk')->on('matakuliah')->onDelete('cascade');
-            
+            $table->enum('status_kehadiran', ['Hadir', 'Izin', 'Sakit', 'Alpa']);
+            $table->string('nim'); // FK ke mahasiswa
+            $table->string('kode_mk'); // FK ke matakuliah
             $table->timestamps();
+
+            $table->foreign('nim')->references('nim')->on('mahasiswa')->onDelete('cascade');
+            $table->foreign('kode_mk')->references('kode_mk')->on('matakuliah')->onDelete('cascade');
         });
-    }   
+    }
 
     /**
      * Reverse the migrations.

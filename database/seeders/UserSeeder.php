@@ -2,21 +2,21 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        \App\Models\User::create([
-            'name' => 'Admin SIA',
-            'nim' => 'admin123',
-            'password' => \Illuminate\Support\Facades\Hash::make('password'),
-            'role' => 'dosen', // atau role lain sesuai keinginanmu
+        // Membuat akun Admin default
+        User::create([
+            'name' => 'Administrator',
+            'nim' => 'admin',
+            'email' => 'admin@polije.ac.id',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
         ]);
     }
 }

@@ -108,4 +108,10 @@ class MahasiswaController extends Controller
 
         return redirect()->route('mahasiswa.index')->with('success', 'Data Mahasiswa dan Akun berhasil dihapus!');
     }
-}
+    public function myKrs() {
+        $user = Auth::user();
+        $data_krs = \App\Models\Krs::where('NIM', $user->nim)->with('matakuliah')->get();
+        
+        return view('mahasiswa.krs', compact('data_krs'));
+    }
+    }

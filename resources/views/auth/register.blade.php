@@ -15,12 +15,12 @@
                 
                 <form action="{{ route('register.post')}}" method="POST">
                     @csrf
-                    <div class="input-field">
-                        <img src="{{ asset('images/logo-student.png') }}" class="icon" alt="student">
-                        <select name="role" required style="background: transparent; border: none; outline: none; width: 100%; margin-left: 15px; font-size: 16px; color: var(--text-main); cursor: pointer; -webkit-appearance: none; -moz-appearance: none; appearance: none;">
-                            <option value="" disabled selected>Daftar Sebagai</option>
-                            <option value="mahasiswa">Mahasiswa (Gunakan NIM)</option>
-                            <option value="dosen">Dosen (Gunakan NIP)</option>
+                    <div class="form-group">
+                        <label>Daftar Sebagai:</label>
+                        <select name="role" class="form-control" required>
+                            <option value="mahasiswa">Mahasiswa</option>
+                            <option value="dosen">Dosen</option>
+                            <option value="admin">Admin</option>
                         </select>
                     </div>
 

@@ -13,13 +13,15 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('nim')->unique(); // Ini akan dirujuk oleh tabel mahasiswa
+            // Tambahkan unique() agar bisa dijadikan referensi Foreign Key
+            $table->string('nim')->unique(); 
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('role', ['mahasiswa', 'dosen'])->default('mahasiswa');
+            $table->enum('role', ['admin', 'dosen', 'mahasiswa'])->default('mahasiswa');
             $table->rememberToken();
             $table->timestamps();
         });
-        // File: database/migrations/xxxx_create_users_table.php
 
         Schema::create('sessions', function (Blueprint $table) {
             $table->string('id')->primary();

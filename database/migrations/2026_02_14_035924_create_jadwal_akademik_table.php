@@ -9,7 +9,7 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
         Schema::create('jadwal_akademik', function (Blueprint $table) {
             $table->id();
@@ -17,12 +17,12 @@ return new class extends Migration
             $table->string('kode_mk');
             $table->string('id_ruang');
             $table->string('id_gol');
+            $table->timestamps();
 
-            // Definisi Relasi
+            // Relasi sesuai ERD
             $table->foreign('kode_mk')->references('kode_mk')->on('matakuliah')->onDelete('cascade');
             $table->foreign('id_ruang')->references('id_ruang')->on('ruang')->onDelete('cascade');
             $table->foreign('id_gol')->references('id_gol')->on('golongan')->onDelete('cascade');
-            $table->timestamps();
         });
     }
 
